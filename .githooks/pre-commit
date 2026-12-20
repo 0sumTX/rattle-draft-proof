@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+node src/secrets.ts --staged

@@ -1,0 +1,5 @@
+# Rattle upstream files
+
+RattleSolana contributors publish [rattlec](https://github.com/RattleSolana/rattlec/tree/109dccc01e11351735b1d96b33fba8f4c6960118) under [Apache-2.0](LICENSE). This directory contains their unmodified [AMM](https://github.com/RattleSolana/rattlec/blob/109dccc01e11351735b1d96b33fba8f4c6960118/examples/amm.rt), [benchmark data](https://github.com/RattleSolana/rattlec/blob/109dccc01e11351735b1d96b33fba8f4c6960118/benchmarks/results.json) and license. The same attribution and license apply to each copy of the example and its compiled object code in the run directories.
+
+The [benchmark method](https://github.com/RattleSolana/rattlec/tree/109dccc01e11351735b1d96b33fba8f4c6960118/benchmarks#method) identifies [7c78953](https://github.com/RattleSolana/rattlec/commit/7c7895312b7e1ec26ba1a2982d915fbfc209e749) as its compiler revision. Rattle MCP advertised release 0.2.0 at [da7cd5e](https://github.com/RattleSolana/rattlec/commit/da7cd5e55b7df3d77e53b5337ac7e12ae05cd365) in its `about` tool. The bytes of `examples/amm.rt` at all three revisions matched. A service version is self-reported. The proof does not attest the server's internal build.

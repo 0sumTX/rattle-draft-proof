@@ -1,0 +1,25 @@
+{
+  "name": "rattle-draft-proof",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compile a virtual-reserve AMM via Rattle MCP and verify Draft's Solana devnet deployment",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "verify": "node src/run.ts verify",
+    "reproduce": "node src/run.ts reproduce",
+    "test": "tsc --noEmit && node --test test/*.test.ts && npm run secrets",
+    "secrets": "node src/secrets.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@solana/addresses": "8.7.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2"
+  }
+}
