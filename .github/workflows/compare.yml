@@ -1,0 +1,34 @@
+name: Draft Compare
+on:
+  pull_request:
+    paths:
+      - migration/**
+      - .github/workflows/compare.yml
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Replay the Anchor client
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Solana build tools
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir -p solana/bin solana/v1.56/platform-tools
+          curl -fsSL --retry 3 https://github.com/anza-xyz/agave/releases/download/v4.4.2/solana-release-x86_64-unknown-linux-gnu.tar.bz2 -o agave.tar.bz2
+          echo '165d29fa81f8a0bce57c647124e38b3e0f1a03fedbb29c2d197df1a780467b1b  agave.tar.bz2' | sha256sum -c -
+          tar -xjf agave.tar.bz2 -C solana/bin --strip-components=2 solana-release/bin/cargo-build-sbf
+          curl -fsSL --retry 3 https://github.com/anza-xyz/platform-tools/releases/download/v1.56/platform-tools-linux-x86_64.tar.bz2 -o tools.tar.bz2
+          echo 'afdad6e0672942b00d69fc51ebde0d182c9b9ed21e078357fcedb50f921dae2d  tools.tar.bz2' | sha256sum -c -
+          tar -xjf tools.tar.bz2 -C solana/v1.56/platform-tools
+          echo "$RUNNER_TEMP/solana/bin" >> "$GITHUB_PATH"
+          echo "SOLANA_PLATFORM_TOOLS_DIR=$RUNNER_TEMP/solana" >> "$GITHUB_ENV"
+      - name: Run the same transactions against both builds
+        shell: bash
+        run: ./migration/replay.sh | tee -a "$GITHUB_STEP_SUMMARY"

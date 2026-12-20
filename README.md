@@ -69,6 +69,10 @@ Node ── get_example → compile_rattle ───────── Rattle MC
 
 0tx retains upgrade authority. Rent returns to its pool on closure. Fees are spent. Live checks depend on the lease, RPC history and remote services. The saved evidence remains replayable after expiry and relies on the recorder, compiler and RPC. This sample updates virtual reserves and moves no real tokens. Byte equality establishes neither economic correctness nor formal verification.
 
+## Can the existing Anchor client still swap?
+
+[Draft Compare](migration/README.md) replays the same transactions against an Anchor AMM and a Rattle candidate in LiteSVM. The first swap requests exactly the quoted 995 units. This separate experiment builds both programs from source and leaves the archived devnet evidence above unchanged.
+
 ## Equivalent AMMs
 
 [RattleSolana’s published benchmarks](https://github.com/RattleSolana/rattlec/tree/109dccc01e11351735b1d96b33fba8f4c6960118/benchmarks) compare sBPF v3 implementations in LiteSVM. The suite checks outcomes, logged numbers and state across 113 calls for three programs, including 100 randomized AMM swaps. Anchor uses a different ABI.
@@ -80,6 +84,6 @@ Node ── get_example → compile_rattle ───────── Rattle MC
 | Native Rust | 19,344 | 1,111 | 58.68% |
 | Anchor | 102,616 | 2,100 | 92.21% |
 
-Only the Rattle build was reproduced here. [Code](src/report.ts) calculates `100 × (1 − measured Rattle bytes / published comparison bytes)`. Upstream rent covers ProgramData alone. The [source, license and exact commits](evidence/upstream/README.md) credit RattleSolana and distinguish the published benchmark compiler from the MCP release.
+The devnet run above reproduced only the Rattle build. [Code](src/report.ts) calculates `100 × (1 − measured Rattle bytes / published comparison bytes)`. Upstream rent covers ProgramData alone. The [source, license and exact commits](evidence/upstream/README.md) credit RattleSolana and distinguish the published benchmark compiler from the MCP release.
 
 [CI](.github/workflows/proof.yml) runs offline tests after installing locked dependencies. Manual dispatch adds read-only live verification. Neither job requests a lease. Enable the local staged secret scan with `git config core.hooksPath .githooks`.

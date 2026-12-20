@@ -3,3 +3,5 @@ runs/
 .env*
 *.log
 .DS_Store
+
+/migration/target/
