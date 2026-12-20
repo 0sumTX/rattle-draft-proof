@@ -1,26 +1,34 @@
 #![dialect(Rust)]
 //! A constant-product AMM: x · y = k, with a 0.3% fee.
+//! Adapted by 0sumTX from RattleSolana/rattlec v0.4.0 (Apache-2.0).
+//! Preserve the Anchor benchmark's instruction tags, pool header and selected errors.
 //!
 //! The pool is one account, owned by this program, with 24 bytes of data:
-//! an initialized flag, then reserve X and reserve Y (u64 each). Reserves are
-//! virtual: this version moves no tokens, only the pool's numbers.
+//! an Anchor Pool discriminator, then reserve X and reserve Y (u64 each).
+//! Reserves are virtual. Only the pool's numbers change.
 //!
 //! Instruction data is three little-endian u64s: tag, a, b.
-//!   tag 0  init(reserve_x = a, reserve_y = b)
-//!   tag 1  swap X for Y: pay a of X, get at least b of Y
-//!   tag 2  swap Y for X: pay a of Y, get at least b of X
+//!   init(reserve_x = a, reserve_y = b)
+//!   swap X for Y: pay a of X, get at least b of Y
+//!   swap Y for X: pay a of Y, get at least b of X
 //!
 //! Accounts: [0] the pool, writable.
 
 use sol::{log, log_u64, load_u64, store_u64};
 
+// First eight SHA-256 bytes of global:<instruction> and account:Pool, little endian.
+const INIT: u64 = 7219264073434610652;
+const SWAP_X: u64 = 17307000065081790255;
+const SWAP_Y: u64 = 1376161705249209404;
+const POOL: u64 = 13577703138238765809;
+
 const UNKNOWN_INSTRUCTION: u64 = 1;
 const NOT_OWNED: u64 = 2;
-const ALREADY_INITIALIZED: u64 = 3;
+const ALREADY_INITIALIZED: u64 = 2013;
 const NOT_INITIALIZED: u64 = 4;
-const SLIPPAGE: u64 = 5;
-const ZERO_AMOUNT: u64 = 6;
-const NO_LIQUIDITY: u64 = 7;
+const SLIPPAGE: u64 = 6000;
+const ZERO_AMOUNT: u64 = 6001;
+const NO_LIQUIDITY: u64 = 6002;
 const BAD_INPUT: u64 = 8;
 
 /// The fee, in thousandths of the amount paid in.
@@ -132,7 +140,7 @@ fn entrypoint(input: u64) -> u64 {
     let b = load_u64(data + 16);
     let initialized = load_u64(pool + INITIALIZED) != 0;
 
-    if tag == 0 {
+    if tag == INIT {
         if initialized {
             return ALREADY_INITIALIZED;
         }
@@ -141,18 +149,18 @@ fn entrypoint(input: u64) -> u64 {
         }
         store_u64(pool + RESERVE_X, a);
         store_u64(pool + RESERVE_Y, b);
-        store_u64(pool + INITIALIZED, 1);
+        store_u64(pool + INITIALIZED, POOL);
         log("pool initialized: reserve x, reserve y");
         log_u64(a, b, 0, 0, 0);
         return 0;
     }
-    if !initialized {
+    if load_u64(pool + INITIALIZED) != POOL {
         return NOT_INITIALIZED;
     }
-    if tag == 1 {
+    if tag == SWAP_X {
         return swap(pool, RESERVE_X, RESERVE_Y, a, b);
     }
-    if tag == 2 {
+    if tag == SWAP_Y {
         return swap(pool, RESERVE_Y, RESERVE_X, a, b);
     }
     UNKNOWN_INSTRUCTION
