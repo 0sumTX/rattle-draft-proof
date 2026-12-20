@@ -2,7 +2,7 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { isAddress } from '@solana/addresses'
 import { check, checkArtifact, requireFree, sha256 } from './proof.ts'
-import { server, leaseId } from './mcp.ts'
+import { checkDraft, server, leaseId } from './mcp.ts'
 import { devnet, parseSol } from './rpc.ts'
 import { Trace, reason } from './trace.ts'
 import { report, type Results } from './report.ts'
@@ -23,7 +23,7 @@ mkdirSync(dir, {recursive:true})
 const rattle = server('rattle', trace)
 const draft = server('draft', trace)
 const rpc = devnet(trace)
-const result: Results = {}
+const result: Results = {rpcVerified:null, rattleVerified:null, draftVerified:null}
 if (!fresh) [result.programId, result.leaseId] = args.length ? args : original
 
 async function run() {
@@ -52,6 +52,8 @@ async function run() {
   const service = await trace.stage('Draft preflight', async () => {
     const info = await draft.call('draft_info', {})
     check(info.network === 'solana-devnet' && draft.supports('draft_status'), 'Draft devnet status unavailable')
+    check(draft.supports('draft_verify'), 'Draft verification unavailable')
+    check(rattle.supports('verify_program'), 'Rattle verification unavailable')
     if (fresh) {
       requireFree(info, binary.length)
       check(draft.supports('draft_upload'), 'Draft upload unavailable')
@@ -98,17 +100,26 @@ async function run() {
     }
   })
 
+  result.rpcVerified = false
   result.chain = await trace.stage('Finalized RPC verification', () => rpc.verify(id, binary, fresh))
   const chain = result.chain
-  await trace.stage('Rattle source verification', async () => {
-    if (!rattle.supports('verify_program')) {
-      result.rattleVerified = null
-      return
-    }
+  result.rpcVerified = true
+  await trace.stage('Rattle MCP source verification', async () => {
+    result.rattleVerified = false
     const v = await rattle.call('verify_program', {source, address:id, cluster:'devnet', compiler})
-    result.rattleVerified = v.verified && v.address === id && v.matched_compiler === compiler &&
-      v.upgrade_authority === chain.upgradeAuthority && v.deployed?.last_deployed_slot === chain.slot
-    check(result.rattleVerified, 'Rattle could not corroborate this deployment')
+    result.rattleVerification = v
+    check(v.verified && v.address === id && v.matched_compiler === compiler &&
+      v.upgrade_authority === chain.upgradeAuthority && v.deployed?.last_deployed_slot === chain.slot &&
+      v.deployed.account_bytes === chain.bytes + chain.paddingBytes,
+      'Rattle could not corroborate this deployment')
+    result.rattleVerified = true
+  })
+  await trace.stage('Draft MCP deployment verification', async () => {
+    result.draftVerified = false
+    const v = await draft.call('draft_verify', {id:status.id})
+    result.draftVerification = v
+    checkDraft(v, id, chain)
+    result.draftVerified = true
   })
   const deploy = await trace.stage('Deployment transaction and funding', async () => {
     const deploy = await rpc.deploy(status.last_deploy_tx!, id, chain)

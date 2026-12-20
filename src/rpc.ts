@@ -82,7 +82,7 @@ export function devnet(trace: Trace) {
   return {
     async genesis() {
       check(await rpc('getGenesisHash', [], z.string()) === DEVNET, 'Wrong cluster')
-      return {endpoint, genesis: DEVNET}
+      return {endpoint, genesis: DEVNET, ...finalized}
     },
 
     async verify(id: string, binary: Buffer, fresh: boolean) {

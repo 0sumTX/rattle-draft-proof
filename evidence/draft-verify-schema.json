@@ -1,0 +1,21 @@
+{
+  "name": "draft_verify",
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "lease_secret": {
+        "type": "string"
+      },
+      "view_pin": {
+        "type": "string",
+        "pattern": "^[0-9]{4}$"
+      }
+    }
+  }
+}

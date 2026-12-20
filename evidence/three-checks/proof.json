@@ -1,0 +1,205 @@
+{
+  "mode": "verify",
+  "outcome": "passed",
+  "startedUtc": "2026-12-20T04:26:22.913Z",
+  "endedUtc": "2026-12-20T04:26:28.763Z",
+  "totalMs": 5849.729,
+  "stages": [
+    {
+      "name": "Rattle MCP initialization and discovery",
+      "utc": "2026-12-20T04:26:22.917Z",
+      "offsetMs": 3.002,
+      "durationMs": 848.558
+    },
+    {
+      "name": "Draft MCP initialization and discovery",
+      "utc": "2026-12-20T04:26:23.765Z",
+      "offsetMs": 851.566,
+      "durationMs": 934.796
+    },
+    {
+      "name": "AMM source retrieval",
+      "utc": "2026-12-20T04:26:24.700Z",
+      "offsetMs": 1786.367,
+      "durationMs": 301.28
+    },
+    {
+      "name": "Remote compilation",
+      "utc": "2026-12-20T04:26:25.001Z",
+      "offsetMs": 2087.661,
+      "durationMs": 112.281
+    },
+    {
+      "name": "Devnet genesis",
+      "utc": "2026-12-20T04:26:25.114Z",
+      "offsetMs": 2199.95,
+      "durationMs": 429.616
+    },
+    {
+      "name": "Draft preflight",
+      "utc": "2026-12-20T04:26:25.543Z",
+      "offsetMs": 2629.573,
+      "durationMs": 560.853
+    },
+    {
+      "name": "Existing lease status",
+      "utc": "2026-12-20T04:26:26.104Z",
+      "offsetMs": 3190.432,
+      "durationMs": 162.112
+    },
+    {
+      "name": "Finalized RPC verification",
+      "utc": "2026-12-20T04:26:26.266Z",
+      "offsetMs": 3352.55,
+      "durationMs": 102.808
+    },
+    {
+      "name": "Rattle MCP source verification",
+      "utc": "2026-12-20T04:26:26.369Z",
+      "offsetMs": 3455.373,
+      "durationMs": 357.762
+    },
+    {
+      "name": "Draft MCP deployment verification",
+      "utc": "2026-12-20T04:26:26.727Z",
+      "offsetMs": 3813.142,
+      "durationMs": 205.157
+    },
+    {
+      "name": "Deployment transaction and funding",
+      "utc": "2026-12-20T04:26:26.932Z",
+      "offsetMs": 4018.306,
+      "durationMs": 96.745
+    },
+    {
+      "name": "Current rent estimate",
+      "utc": "2026-12-20T04:26:27.029Z",
+      "offsetMs": 4115.059,
+      "durationMs": 209.618
+    },
+    {
+      "name": "Buffer writes and fees",
+      "utc": "2026-12-20T04:26:27.238Z",
+      "offsetMs": 4324.69,
+      "durationMs": 1523.565
+    }
+  ],
+  "node": "v24.10.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "lockfileSha256": "6b45114fb60ba24c86fa0143af1ee419a12c38f3003ac0a1a6ca3ec00d5f54c4",
+  "rpcVerified": true,
+  "rattleVerified": true,
+  "draftVerified": true,
+  "programId": "EDHJVomfdpifc6heBCXEv5x6mXQ3auje2EHLrXbEkKb1",
+  "leaseId": "drf_af3f08563fd55723",
+  "sourceSha256": "55f68d20681c43161ce5870ea74ae2e7d0d0927a5b8564a14334c4c617b833fd",
+  "compiler": "0.2.0",
+  "binaryBytes": 7992,
+  "binarySha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc",
+  "rpc": {
+    "endpoint": "https://api.devnet.solana.com",
+    "genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "commitment": "finalized"
+  },
+  "expiresUtc": "2026-12-27T03:55:58.162Z",
+  "draftRentSol": "0.021447175",
+  "chain": {
+    "finalizedContextSlot": 535021147,
+    "programData": "CDZojPxYsMfQ81iGFgpqxryFTiEr8xo8X93qXG1qhJJJ",
+    "slot": 535013541,
+    "upgradeAuthority": "BwN9CVUyyQoxtHzm21bzjLxJHzLTpmebbRiLRCD26Rgm",
+    "sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc",
+    "bytes": 7992,
+    "programDataBytes": 8037,
+    "paddingBytes": 0,
+    "paddingZero": true,
+    "programLamports": 422300,
+    "programDataLamports": 21024875
+  },
+  "rattleVerification": {
+    "address": "EDHJVomfdpifc6heBCXEv5x6mXQ3auje2EHLrXbEkKb1",
+    "cluster": "devnet",
+    "verified": true,
+    "matched_compiler": "0.2.0",
+    "upgrade_authority": "BwN9CVUyyQoxtHzm21bzjLxJHzLTpmebbRiLRCD26Rgm",
+    "deployed": {
+      "account_bytes": 7992,
+      "last_deployed_slot": 535013541
+    }
+  },
+  "draftVerification": {
+    "program_id": "EDHJVomfdpifc6heBCXEv5x6mXQ3auje2EHLrXbEkKb1",
+    "program_data_address": "CDZojPxYsMfQ81iGFgpqxryFTiEr8xo8X93qXG1qhJJJ",
+    "verified": true,
+    "verified_at": "2026-12-20T04:26:26.970Z",
+    "status": "verified",
+    "commitment": "finalized",
+    "expected_sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc",
+    "onchain_sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc",
+    "expected_bytes": 7992,
+    "onchain_bytes": 7992,
+    "trailing_zero_ok": true,
+    "last_deployed_slot": 535013541,
+    "upgrade_authority": "BwN9CVUyyQoxtHzm21bzjLxJHzLTpmebbRiLRCD26Rgm"
+  },
+  "deploy": {
+    "signature": "UVEojT3e8S3TAEQUqwozhJHBMuBzftoYV5mBbJAghaTGnz3C8XSAPm84FWPSV9iQ6XdtzHaaRR8CJFFfYoDuxXe",
+    "slot": 535013541,
+    "blockTimeUtc": "2026-12-20T03:56:03.000Z",
+    "payer": "BwN9CVUyyQoxtHzm21bzjLxJHzLTpmebbRiLRCD26Rgm",
+    "buffer": "47p9LNRgTd7JM3fXVxShD3wVBU6J8f4KUrz6YWxQxcUp",
+    "deployFeeLamports": 10000,
+    "programLamports": 422300,
+    "programDataLamports": 21024875,
+    "fundedLamports": 21447175
+  },
+  "rentEstimateLamports": {
+    "program": 422300,
+    "programData": 21024875,
+    "total": 21447175
+  },
+  "feesLamports": {
+    "transactions": 10,
+    "setup": 10000,
+    "writes": 40000,
+    "deploy": 10000,
+    "total": 60000
+  },
+  "upstream": {
+    "repository": "https://github.com/RattleSolana/rattlec",
+    "snapshot": "109dccc01e11351735b1d96b33fba8f4c6960118",
+    "benchmarkCompiler": "7c7895312b7e1ec26ba1a2982d915fbfc209e749",
+    "mcpRelease": "da7cd5e55b7df3d77e53b5337ac7e12ae05cd365",
+    "benchmarks": [
+      {
+        "implementation": "Rattle (rattle-svm)",
+        "publishedBytes": 7992,
+        "publishedMeanSwapCU": 545,
+        "publishedProgramDataLamports": 21024875,
+        "reductionPercent": 0
+      },
+      {
+        "implementation": "Anchor",
+        "publishedBytes": 102616,
+        "publishedMeanSwapCU": 2100,
+        "publishedProgramDataLamports": 264681675,
+        "reductionPercent": 92.21
+      },
+      {
+        "implementation": "Rust (solana-program)",
+        "publishedBytes": 19344,
+        "publishedMeanSwapCU": 1111,
+        "publishedProgramDataLamports": 50256275,
+        "reductionPercent": 58.68
+      },
+      {
+        "implementation": "Rust (pinocchio, no_std)",
+        "publishedBytes": 12104,
+        "publishedMeanSwapCU": 743,
+        "publishedProgramDataLamports": 31613275,
+        "reductionPercent": 33.97
+      }
+    ]
+  }
+}

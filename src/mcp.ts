@@ -38,10 +38,38 @@ const schemas = {
   draft_info: info,
   draft_reserve: lease.extend({lease_secret: z.string().regex(/^drfs_[\w-]+$/)}),
   draft_upload: lease,
-  draft_status: status
+  draft_status: status,
+  draft_verify: z.object({
+    program_id: pubkey, program_data_address: pubkey,
+    verified: z.boolean(), verified_at: z.iso.datetime(),
+    status: z.enum(['verified','mismatch','not_deployed','not_found_onchain','invalid_program_data','rpc_error']),
+    commitment: z.enum(['confirmed','finalized']).nullable(),
+    expected_sha256: hash.nullable(), onchain_sha256: hash.nullable(),
+    expected_bytes: z.int().nonnegative().nullable(), onchain_bytes: z.int().nonnegative().nullable(),
+    trailing_zero_ok: z.boolean().nullable(), last_deployed_slot: z.int().nullable(),
+    upgrade_authority: pubkey.nullable()
+  })
 }
 
 type Tool = keyof typeof schemas
+export type ToolResult<T extends Tool> = z.output<(typeof schemas)[T]>
+
+export function checkDraft(v: ToolResult<'draft_verify'>, programId: string, chain: {
+  programData: string, slot: number, upgradeAuthority: string | null,
+  sha256: string, bytes: number, paddingBytes: number, paddingZero: boolean
+}) {
+  check(v.verified && v.status === 'verified', 'Draft did not verify the deployment')
+  check(v.commitment === 'finalized', 'Draft verification is not finalized')
+  check(v.program_id === programId && v.program_data_address === chain.programData &&
+    v.last_deployed_slot === chain.slot && v.upgrade_authority === chain.upgradeAuthority,
+    'Draft deployment identity differs from finalized RPC')
+  check(v.expected_sha256 === chain.sha256 && v.onchain_sha256 === chain.sha256, 'Draft SHA-256 mismatch')
+  // Draft counts the entire allocation after the header but hashes only the executable.
+  check(v.expected_bytes === chain.bytes && v.onchain_bytes === chain.bytes + chain.paddingBytes,
+    'Draft byte count mismatch')
+  check(v.trailing_zero_ok && chain.paddingZero, 'Draft padding check failed')
+}
+
 export function server(service: keyof typeof endpoints, trace: Trace) {
   const identity = {name: 'rattle-draft-proof', version: '1.0.0'}
   const client = new Client(identity)
@@ -79,7 +107,7 @@ export function server(service: keyof typeof endpoints, trace: Trace) {
             (next.success ? ' · next available ' + next.data : ''))
         }
         // Strip unknown response keys before any logging. The capability only reaches upload.
-        return schemas[name].parse(data) as z.output<(typeof schemas)[T]>
+        return schemas[name].parse(data) as ToolResult<T>
       }, args)
     }
   }

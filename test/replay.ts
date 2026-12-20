@@ -3,15 +3,18 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {sha256} from '../src/proof.ts'
 
-const read = (name: string) => readFileSync('evidence/original/' + name)
-const rpc = JSON.parse(read('rpc.json').toString())
+const fixture = process.env.FIXTURE
+const read = (name: string) => readFileSync('evidence/three-checks/' + name)
+// Exercise both captures. The older one predates Draft's verification tool.
+const rpc = JSON.parse((fixture === 'reproduce'
+  ? readFileSync('evidence/original/rpc.json') : read('rpc.json')).toString())
 const calls: {name: string, response: Record<string, unknown>}[] = JSON.parse(read('mcp.json').toString())
 const saved = (name: string) => calls.find(c => c.name === name)!.response
 const binary = read('amm.so')
 const source = read('amm.rt').toString()
 const lease = {...saved('draft_status'), max_bytes:binary.length}
 const secret = 'drfs_' + 'x'.repeat(48)
-const refused = process.env.FIXTURE === 'refusal'
+const refused = fixture === 'refusal'
 let reserved = false, uploaded = false, polls = 0
 
 globalThis.fetch = async (url, init) => {
@@ -31,7 +34,8 @@ globalThis.fetch = async (url, init) => {
   if (method === 'tools/list') {
     const list = calls.find(c => c.name === service + '/tools/list')!.response
     assert.ok(Array.isArray(list))
-    return reply({tools:list.map(({name}) => ({name,inputSchema:{type:'object'}}))})
+    const tools = fixture === 'missing-tool' ? list.filter(t => t.name !== 'draft_verify') : list
+    return reply({tools:tools.map(({name}) => ({name,inputSchema:{type:'object'}}))})
   }
   assert.equal(method,'tools/call')
   const {name,arguments:args} = params
@@ -60,7 +64,15 @@ globalThis.fetch = async (url, init) => {
         if (!polls++) return send({...lease,status:'deploying'})
       }
       return send(lease)
+    case 'draft_verify':
+      assert.equal(service,'draft')
+      assert.deepEqual(args,{id:saved('draft_status').id})
+      if (fixture === 'negative-verdict') return send({...saved(name),verified:false},false)
+      if (fixture === 'missing-padding') return send({...saved(name),trailing_zero_ok:undefined},false)
+      return send(saved(name))
     case 'verify_program':
+      if (fixture === 'rattle-count') return send({...saved(name),deployed:{
+        last_deployed_slot:saved('draft_verify').last_deployed_slot,account_bytes:1}})
       assert.equal(args.cluster,'devnet')
       assert.equal(args.source,source)
       return send(saved(name))
@@ -69,6 +81,6 @@ globalThis.fetch = async (url, init) => {
   }
 }
 await import('../src/run.ts')
-assert.equal(reserved,process.argv[2] === 'reproduce')
+assert.equal(reserved,process.argv[2] === 'reproduce' && fixture !== 'missing-tool')
 assert.equal(uploaded,reserved && !refused)
-if (!refused) assert.equal(rpc.length,0)
+if (!process.exitCode) assert.equal(rpc.length,0)

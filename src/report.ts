@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { elapsed, reduction, sha256 } from './proof.ts'
 import { suspicious } from './secrets.ts'
+import type { ToolResult } from './mcp.ts'
 import type { Trace } from './trace.ts'
 import type { devnet } from './rpc.ts'
 import benchmarks from '../evidence/upstream/results.json' with {type:'json'}
@@ -14,7 +15,9 @@ export type Results = {
   deploy?: Awaited<ReturnType<Rpc['deploy']>>,
   draftRentSol?: string, rentEstimateLamports?: Awaited<ReturnType<Rpc['rent']>>,
   feesLamports?: Awaited<ReturnType<Rpc['fees']>>,
-  rattleVerified?: boolean | null, error?: string
+  rpcVerified: boolean | null, rattleVerified: boolean | null, draftVerified: boolean | null,
+  rattleVerification?: ToolResult<'verify_program'>, draftVerification?: ToolResult<'draft_verify'>,
+  error?: string
 }
 
 export function comparison(bytes: number) {
@@ -51,7 +54,13 @@ export function report(dir: string, mode: string, trace: Trace, result: Results)
     ...(error ? ['Failure in ' + trace.stages.at(-1)?.name + ' — ' + error, ''] : []),
     '| Stage | Start offset (ms) | Duration (ms) |', '|---|---:|---:|',
     ...trace.stages.map(s => '| ' + s.name + (s.error ? ' (failed)' : '') + ' | ' + s.offsetMs + ' | ' + s.durationMs + ' |'), '',
-    '## Evidence', ''
+    '## Verification', '',
+    ...Object.entries({
+      'Independent finalized RPC byte comparison': result.rpcVerified,
+      'Rattle MCP source verification': result.rattleVerified,
+      'Draft MCP deployment verification': result.draftVerified
+    }).map(([name, passed]) => '- ' + name + ' · ' + (passed === null ? 'not run' : passed ? 'passed' : 'failed')),
+    '', '## Evidence', ''
   ]
   if (programId) lines.push('- [' + programId + '](https://explorer.solana.com/address/' + programId +
     '?cluster=devnet) · [Draft preview](https://0tx.io/draft/p/' + programId + ') · lease expires ' + result.expiresUtc)
@@ -69,8 +78,10 @@ export function report(dir: string, mode: string, trace: Trace, result: Results)
   const fees = result.feesLamports
   if (fees) lines.push('- Fees across ' + fees.transactions + ' transactions · setup ' + fees.setup +
     ' + writes ' + fees.writes + ' + deploy ' + fees.deploy + ' = ' + fees.total + ' lamports')
-  if (result.rattleVerified !== undefined) lines.push('- Rattle source verification ' +
-    (result.rattleVerified === null ? 'unavailable' : result.rattleVerified ? 'passed' : 'failed'))
+  const draft = result.draftVerification
+  if (draft) lines.push('- Draft reported ' + draft.status + ' at ' + draft.commitment +
+    ' · expected ' + draft.expected_bytes + ' bytes · allocated ' + draft.onchain_bytes +
+    ' bytes · zero padding check ' + draft.trailing_zero_ok + ' · on-chain SHA-256 ' + draft.onchain_sha256)
   if (benchmarks.length) lines.push('', '## Published upstream AMM results', '',
     'Reductions compare this run’s compiled size with each published size. CU and other builds were not reproduced.', '',
     '| Implementation | Bytes | Mean swap CU | ProgramData rent (lamports) | Size reduction |',

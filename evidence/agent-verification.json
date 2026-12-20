@@ -1,0 +1,21 @@
+{
+  "agent": "OpenAI Codex",
+  "scope": "Read-only verification with three checks. UTC events are command and output excerpts, not the timing source.",
+  "events": [
+    {
+      "utc": "2026-12-20T04:26:22.145Z",
+      "kind": "custom_tool_call",
+      "excerpt": "npm run verify"
+    },
+    {
+      "utc": "2026-12-20T04:26:23.308Z",
+      "kind": "custom_tool_call_output",
+      "excerpt": "> node src/run.ts verify"
+    },
+    {
+      "utc": "2026-12-20T04:26:28.801Z",
+      "kind": "custom_tool_call_output",
+      "excerpt": "passed 5849.729 ms runs/2026-12-20T04-26-22.913Z-verify"
+    }
+  ]
+}

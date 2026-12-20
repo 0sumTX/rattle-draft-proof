@@ -1,0 +1,263 @@
+[
+  {
+    "name": "rattle/initialize",
+    "utc": "2026-12-20T04:26:22.917Z",
+    "offsetMs": 3.05,
+    "request": {
+      "endpoint": "https://www.rattlesolana.xyz/mcp",
+      "client": {
+        "name": "rattle-draft-proof",
+        "version": "1.0.0"
+      }
+    },
+    "response": {
+      "name": "rattle",
+      "version": "0.2.0",
+      "protocol": "2025-11-25"
+    },
+    "durationMs": 631.9
+  },
+  {
+    "name": "rattle/tools/list",
+    "utc": "2026-12-20T04:26:23.549Z",
+    "offsetMs": 634.96,
+    "request": {},
+    "response": [
+      {
+        "name": "get_example",
+        "parameters": [
+          "name"
+        ]
+      },
+      {
+        "name": "compile_rattle",
+        "parameters": [
+          "source",
+          "files",
+          "root",
+          "compiler",
+          "include_assembly",
+          "include_binary"
+        ]
+      },
+      {
+        "name": "verify_program",
+        "parameters": [
+          "address",
+          "cluster",
+          "source",
+          "files",
+          "root",
+          "compiler"
+        ],
+        "required": [
+          "address"
+        ]
+      }
+    ],
+    "durationMs": 216.592
+  },
+  {
+    "name": "draft/initialize",
+    "utc": "2026-12-20T04:26:23.765Z",
+    "offsetMs": 851.587,
+    "request": {
+      "endpoint": "https://0tx.io/mcp",
+      "client": {
+        "name": "rattle-draft-proof",
+        "version": "1.0.0"
+      }
+    },
+    "response": {
+      "name": "0tx",
+      "version": "0.1.0",
+      "protocol": "2025-03-26"
+    },
+    "durationMs": 601.101
+  },
+  {
+    "name": "draft/tools/list",
+    "utc": "2026-12-20T04:26:24.366Z",
+    "offsetMs": 1452.699,
+    "request": {},
+    "response": [
+      {
+        "name": "draft_info",
+        "parameters": []
+      },
+      {
+        "name": "draft_reserve",
+        "parameters": [
+          "max_bytes",
+          "discoverable",
+          "view_pin"
+        ]
+      },
+      {
+        "name": "draft_upload",
+        "parameters": [
+          "id",
+          "lease_secret",
+          "so_base64",
+          "expected_sha256"
+        ],
+        "required": [
+          "id",
+          "lease_secret",
+          "so_base64"
+        ]
+      },
+      {
+        "name": "draft_status",
+        "parameters": [
+          "id"
+        ],
+        "required": [
+          "id"
+        ]
+      },
+      {
+        "name": "draft_verify",
+        "parameters": [
+          "id",
+          "lease_secret",
+          "view_pin"
+        ],
+        "required": [
+          "id"
+        ]
+      }
+    ],
+    "durationMs": 333.654
+  },
+  {
+    "name": "get_example",
+    "utc": "2026-12-20T04:26:24.700Z",
+    "offsetMs": 1786.522,
+    "request": {
+      "name": "amm"
+    },
+    "response": {
+      "name": "amm",
+      "root": "examples/amm.rt",
+      "compiler": "0.2.0",
+      "sourceFile": "amm.rt"
+    },
+    "durationMs": 299.221
+  },
+  {
+    "name": "compile_rattle",
+    "utc": "2026-12-20T04:26:25.001Z",
+    "offsetMs": 2087.769,
+    "request": {
+      "compiler": "0.2.0",
+      "include_binary": true,
+      "sourceFile": "amm.rt"
+    },
+    "response": {
+      "ok": true,
+      "compiler": "0.2.0",
+      "program": {
+        "bytes": 7992,
+        "sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc"
+      },
+      "binaryFile": "amm.so"
+    },
+    "durationMs": 111.651
+  },
+  {
+    "name": "draft_info",
+    "utc": "2026-12-20T04:26:25.543Z",
+    "offsetMs": 2629.685,
+    "request": {},
+    "response": {
+      "network": "solana-devnet",
+      "free": true,
+      "paused": false,
+      "price_usdc": "0.00",
+      "pool": {
+        "in_stock": true,
+        "available_slots": 26,
+        "wallet": "BwN9CVUyyQoxtHzm21bzjLxJHzLTpmebbRiLRCD26Rgm"
+      },
+      "limits": {
+        "max_bytes": 2097152,
+        "lease_days": 7,
+        "per_ip_active": 2,
+        "free_per_ip_per_day": 3
+      }
+    },
+    "durationMs": 560.71
+  },
+  {
+    "name": "draft_status",
+    "utc": "2026-12-20T04:26:26.105Z",
+    "offsetMs": 3190.971,
+    "request": {
+      "id": "drf_af3f08563fd55723"
+    },
+    "response": {
+      "network": "solana-devnet",
+      "id": "drf_af3f08563fd55723",
+      "program_id": "EDHJVomfdpifc6heBCXEv5x6mXQ3auje2EHLrXbEkKb1",
+      "expires_at": "2026-12-27T03:55:58.162Z",
+      "status": "deployed",
+      "max_bytes": 16384,
+      "binary_bytes": 7992,
+      "binary_sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc",
+      "bytes_written": 7992,
+      "rent_fronted_sol": "0.021447175",
+      "last_deploy_tx": "UVEojT3e8S3TAEQUqwozhJHBMuBzftoYV5mBbJAghaTGnz3C8XSAPm84FWPSV9iQ6XdtzHaaRR8CJFFfYoDuxXe",
+      "last_deploy_kind": "deploy",
+      "uploads": 1
+    },
+    "durationMs": 161.554
+  },
+  {
+    "name": "verify_program",
+    "utc": "2026-12-20T04:26:26.369Z",
+    "offsetMs": 3455.526,
+    "request": {
+      "address": "EDHJVomfdpifc6heBCXEv5x6mXQ3auje2EHLrXbEkKb1",
+      "cluster": "devnet",
+      "compiler": "0.2.0",
+      "sourceFile": "amm.rt"
+    },
+    "response": {
+      "address": "EDHJVomfdpifc6heBCXEv5x6mXQ3auje2EHLrXbEkKb1",
+      "cluster": "devnet",
+      "verified": true,
+      "matched_compiler": "0.2.0",
+      "upgrade_authority": "BwN9CVUyyQoxtHzm21bzjLxJHzLTpmebbRiLRCD26Rgm",
+      "deployed": {
+        "account_bytes": 7992,
+        "last_deployed_slot": 535013541
+      }
+    },
+    "durationMs": 357.593
+  },
+  {
+    "name": "draft_verify",
+    "utc": "2026-12-20T04:26:26.727Z",
+    "offsetMs": 3813.214,
+    "request": {
+      "id": "drf_af3f08563fd55723"
+    },
+    "response": {
+      "program_id": "EDHJVomfdpifc6heBCXEv5x6mXQ3auje2EHLrXbEkKb1",
+      "program_data_address": "CDZojPxYsMfQ81iGFgpqxryFTiEr8xo8X93qXG1qhJJJ",
+      "verified": true,
+      "verified_at": "2026-12-20T04:26:26.970Z",
+      "status": "verified",
+      "commitment": "finalized",
+      "expected_sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc",
+      "onchain_sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc",
+      "expected_bytes": 7992,
+      "onchain_bytes": 7992,
+      "trailing_zero_ok": true,
+      "last_deployed_slot": 535013541,
+      "upgrade_authority": "BwN9CVUyyQoxtHzm21bzjLxJHzLTpmebbRiLRCD26Rgm"
+    },
+    "durationMs": 204.983
+  }
+]
