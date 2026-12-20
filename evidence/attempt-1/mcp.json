@@ -1,0 +1,190 @@
+[
+  {
+    "name": "rattle/initialize",
+    "utc": "2026-12-20T04:18:10.038Z",
+    "offsetMs": 2.535,
+    "request": {
+      "endpoint": "https://www.rattlesolana.xyz/mcp",
+      "client": {
+        "name": "rattle-draft-proof",
+        "version": "1.0.0"
+      }
+    },
+    "response": {
+      "name": "rattle",
+      "version": "0.2.0",
+      "protocol": "2025-11-25"
+    },
+    "durationMs": 416.105
+  },
+  {
+    "name": "rattle/tools/list",
+    "utc": "2026-12-20T04:18:10.454Z",
+    "offsetMs": 418.648,
+    "request": {},
+    "response": [
+      {
+        "name": "get_example",
+        "parameters": [
+          "name"
+        ]
+      },
+      {
+        "name": "compile_rattle",
+        "parameters": [
+          "source",
+          "files",
+          "root",
+          "compiler",
+          "include_assembly",
+          "include_binary"
+        ]
+      },
+      {
+        "name": "verify_program",
+        "parameters": [
+          "address",
+          "cluster",
+          "source",
+          "files",
+          "root",
+          "compiler"
+        ],
+        "required": [
+          "address"
+        ]
+      }
+    ],
+    "durationMs": 212.997
+  },
+  {
+    "name": "draft/initialize",
+    "utc": "2026-12-20T04:18:10.667Z",
+    "offsetMs": 631.689,
+    "request": {
+      "endpoint": "https://0tx.io/mcp",
+      "client": {
+        "name": "rattle-draft-proof",
+        "version": "1.0.0"
+      }
+    },
+    "response": {
+      "name": "0tx",
+      "version": "0.1.0",
+      "protocol": "2025-03-26"
+    },
+    "durationMs": 491.952
+  },
+  {
+    "name": "draft/tools/list",
+    "utc": "2026-12-20T04:18:11.159Z",
+    "offsetMs": 1123.651,
+    "request": {},
+    "response": [
+      {
+        "name": "draft_info",
+        "parameters": []
+      },
+      {
+        "name": "draft_reserve",
+        "parameters": [
+          "max_bytes",
+          "discoverable",
+          "view_pin"
+        ]
+      },
+      {
+        "name": "draft_upload",
+        "parameters": [
+          "id",
+          "lease_secret",
+          "so_base64",
+          "expected_sha256"
+        ],
+        "required": [
+          "id",
+          "lease_secret",
+          "so_base64"
+        ]
+      },
+      {
+        "name": "draft_status",
+        "parameters": [
+          "id"
+        ],
+        "required": [
+          "id"
+        ]
+      }
+    ],
+    "durationMs": 485.541
+  },
+  {
+    "name": "get_example",
+    "utc": "2026-12-20T04:18:11.645Z",
+    "offsetMs": 1609.46,
+    "request": {
+      "name": "amm"
+    },
+    "response": {
+      "name": "amm",
+      "root": "examples/amm.rt",
+      "compiler": "0.2.0",
+      "sourceFile": "amm.rt"
+    },
+    "durationMs": 273.466
+  },
+  {
+    "name": "compile_rattle",
+    "utc": "2026-12-20T04:18:11.919Z",
+    "offsetMs": 1884.087,
+    "request": {
+      "compiler": "0.2.0",
+      "include_binary": true,
+      "sourceFile": "amm.rt"
+    },
+    "response": {
+      "ok": true,
+      "compiler": "0.2.0",
+      "program": {
+        "bytes": 7992,
+        "sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc"
+      },
+      "binaryFile": "amm.so"
+    },
+    "durationMs": 109.184
+  },
+  {
+    "name": "draft_info",
+    "utc": "2026-12-20T04:18:12.334Z",
+    "offsetMs": 2299.096,
+    "request": {},
+    "response": {
+      "network": "solana-devnet",
+      "free": true,
+      "paused": false,
+      "price_usdc": "0.00",
+      "pool": {
+        "in_stock": true,
+        "available_slots": 26,
+        "wallet": "BwN9CVUyyQoxtHzm21bzjLxJHzLTpmebbRiLRCD26Rgm"
+      },
+      "limits": {
+        "max_bytes": 2097152,
+        "lease_days": 7,
+        "per_ip_active": 2
+      }
+    },
+    "durationMs": 357.306
+  },
+  {
+    "name": "draft_reserve",
+    "utc": "2026-12-20T04:18:12.692Z",
+    "offsetMs": 2656.683,
+    "request": {
+      "max_bytes": 7992
+    },
+    "error": "draft_reserve refused (ip_daily_limit)",
+    "durationMs": 186.51
+  }
+]

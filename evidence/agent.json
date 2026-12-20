@@ -1,0 +1,36 @@
+{
+  "agent": "OpenAI Codex",
+  "scope": "Selected command and output excerpts for this review. Times are agent log events, not workflow durations. No original deployment transcript available.",
+  "events": [
+    {
+      "utc": "2026-12-20T04:17:38.998Z",
+      "kind": "custom_tool_call",
+      "excerpt": "npm run verify"
+    },
+    {
+      "utc": "2026-12-20T04:17:39.662Z",
+      "kind": "custom_tool_call_output",
+      "excerpt": "> node src/run.ts verify"
+    },
+    {
+      "utc": "2026-12-20T04:17:45.123Z",
+      "kind": "custom_tool_call_output",
+      "excerpt": "passed 5394.273 ms runs/2026-12-20T04-17-39.685Z-verify"
+    },
+    {
+      "utc": "2026-12-20T04:18:09.810Z",
+      "kind": "custom_tool_call",
+      "excerpt": "npm run reproduce"
+    },
+    {
+      "utc": "2026-12-20T04:18:10.975Z",
+      "kind": "custom_tool_call_output",
+      "excerpt": "> rattle-draft-proof@1.0.0 reproduce\n> node src/run.ts reproduce"
+    },
+    {
+      "utc": "2026-12-20T04:18:17.993Z",
+      "kind": "custom_tool_call_output",
+      "excerpt": "Reservation draft_reserve refused (ip_daily_limit)\nfailed 2845.164 ms runs/2026-12-20T04-18-10.034Z-reproduce draft_reserve refused (ip_daily_limit)"
+    }
+  ]
+}

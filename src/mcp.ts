@@ -74,7 +74,9 @@ export function server(service: keyof typeof endpoints, trace: Trace) {
         const data = result.structuredContent ?? JSON.parse(z.array(text).parse(result.content)[0].text)
         if (result.isError) {
           const code = z.string().regex(/^[a-z_]{1,48}$/).safeParse(data?.error)
-          throw new Failure(name + ' refused' + (code.success ? ' (' + code.data + ')' : ''))
+          const next = z.iso.datetime().safeParse(data?.next_available_at)
+          throw new Failure(name + ' refused' + (code.success ? ' (' + code.data + ')' : '') +
+            (next.success ? ' · next available ' + next.data : ''))
         }
         // Strip unknown response keys before any logging. The capability only reaches upload.
         return schemas[name].parse(data) as z.output<(typeof schemas)[T]>

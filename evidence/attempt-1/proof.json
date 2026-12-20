@@ -1,0 +1,101 @@
+{
+  "mode": "reproduce",
+  "outcome": "failed",
+  "startedUtc": "2026-12-20T04:18:10.034Z",
+  "endedUtc": "2026-12-20T04:18:12.880Z",
+  "totalMs": 2845.164,
+  "stages": [
+    {
+      "name": "Rattle MCP initialization and discovery",
+      "utc": "2026-12-20T04:18:10.038Z",
+      "offsetMs": 2.498,
+      "durationMs": 629.16
+    },
+    {
+      "name": "Draft MCP initialization and discovery",
+      "utc": "2026-12-20T04:18:10.667Z",
+      "offsetMs": 631.665,
+      "durationMs": 977.539
+    },
+    {
+      "name": "AMM source retrieval",
+      "utc": "2026-12-20T04:18:11.644Z",
+      "offsetMs": 1609.208,
+      "durationMs": 274.745
+    },
+    {
+      "name": "Remote compilation",
+      "utc": "2026-12-20T04:18:11.919Z",
+      "offsetMs": 1883.962,
+      "durationMs": 109.948
+    },
+    {
+      "name": "Devnet genesis",
+      "utc": "2026-12-20T04:18:12.029Z",
+      "offsetMs": 1993.919,
+      "durationMs": 305.016
+    },
+    {
+      "name": "Draft preflight",
+      "utc": "2026-12-20T04:18:12.334Z",
+      "offsetMs": 2298.946,
+      "durationMs": 357.663
+    },
+    {
+      "name": "Reservation",
+      "utc": "2026-12-20T04:18:12.692Z",
+      "offsetMs": 2656.614,
+      "error": "draft_reserve refused (ip_daily_limit)",
+      "durationMs": 186.603
+    }
+  ],
+  "node": "v24.10.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "lockfileSha256": "6b45114fb60ba24c86fa0143af1ee419a12c38f3003ac0a1a6ca3ec00d5f54c4",
+  "sourceSha256": "55f68d20681c43161ce5870ea74ae2e7d0d0927a5b8564a14334c4c617b833fd",
+  "compiler": "0.2.0",
+  "binaryBytes": 7992,
+  "binarySha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc",
+  "rpc": {
+    "endpoint": "https://api.devnet.solana.com",
+    "genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG"
+  },
+  "error": "draft_reserve refused (ip_daily_limit)",
+  "upstream": {
+    "repository": "https://github.com/RattleSolana/rattlec",
+    "snapshot": "109dccc01e11351735b1d96b33fba8f4c6960118",
+    "benchmarkCompiler": "7c7895312b7e1ec26ba1a2982d915fbfc209e749",
+    "mcpRelease": "da7cd5e55b7df3d77e53b5337ac7e12ae05cd365",
+    "benchmarks": [
+      {
+        "implementation": "Rattle (rattle-svm)",
+        "publishedBytes": 7992,
+        "publishedMeanSwapCU": 545,
+        "publishedProgramDataLamports": 21024875,
+        "reductionPercent": 0
+      },
+      {
+        "implementation": "Anchor",
+        "publishedBytes": 102616,
+        "publishedMeanSwapCU": 2100,
+        "publishedProgramDataLamports": 264681675,
+        "reductionPercent": 92.21
+      },
+      {
+        "implementation": "Rust (solana-program)",
+        "publishedBytes": 19344,
+        "publishedMeanSwapCU": 1111,
+        "publishedProgramDataLamports": 50256275,
+        "reductionPercent": 58.68
+      },
+      {
+        "implementation": "Rust (pinocchio, no_std)",
+        "publishedBytes": 12104,
+        "publishedMeanSwapCU": 743,
+        "publishedProgramDataLamports": 31613275,
+        "reductionPercent": 33.97
+      }
+    ]
+  }
+}

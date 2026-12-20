@@ -1,0 +1,43 @@
+name: Devnet proof
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      program_id:
+        description: Public Draft program address on devnet
+        required: true
+        default: EDHJVomfdpifc6heBCXEv5x6mXQ3auje2EHLrXbEkKb1
+        type: string
+      lease_id:
+        description: Public Draft lease ID (drf_ prefix)
+        required: true
+        default: drf_af3f08563fd55723
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Type check, replay archived evidence offline and scan for secrets
+        run: npm test
+      - name: Verify an existing deployment on devnet
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PROGRAM_ID: ${{ inputs.program_id }}
+          LEASE_ID: ${{ inputs.lease_id }}
+        run: |
+          npm run verify -- "$PROGRAM_ID" "$LEASE_ID"
+          cat runs/*-verify/results.md >> "$GITHUB_STEP_SUMMARY"

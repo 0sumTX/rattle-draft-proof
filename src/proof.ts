@@ -17,7 +17,8 @@ export function check(condition: unknown, reason: string): asserts condition {
 export const info = z.object({
   network: z.string(), free: z.boolean(), paused: z.boolean(), price_usdc: z.string(),
   pool: z.object({ in_stock: z.boolean(), available_slots: z.int(), wallet: z.string().optional() }),
-  limits: z.object({ max_bytes: z.int(), lease_days: z.int().optional(), per_ip_active: z.int().optional() })
+  limits: z.object({ max_bytes: z.int(), lease_days: z.int().optional(), per_ip_active: z.int().optional(),
+    free_per_ip_per_day: z.int().optional() })
 })
 
 export function requireFree(service: z.infer<typeof info>, size: number) {
