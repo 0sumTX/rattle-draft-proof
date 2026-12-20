@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="72" viewBox="0 0 840 72" role="img" aria-labelledby="title desc">
+  <title id="title">Rattle × 0tx.draft</title>
+  <desc id="desc">Placeholder for the collaboration artwork. A small orange pixel snake connects the two names.</desc>
+  <rect width="840" height="72" fill="#fff"/>
+  <g fill="#191919" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="22" font-weight="600">
+    <text x="24" y="44">Rattle</text>
+    <text x="816" y="44" text-anchor="end">0tx.draft</text>
+  </g>
+  <path stroke="#ddd" d="M128 36.5H344 M488 36.5H668"/>
+  <path fill="none" stroke="#ef6317" stroke-width="8" d="M360 44H388V24H412V48H436V32H454"/>
+  <path fill="#ef6317" d="M448 24H468V40H448z"/>
+  <path d="M460 28h4v4h-4z"/>
+  <path stroke="#ef6317" stroke-width="2" fill="none" d="M468 34h8l4-4m-4 4 4 4"/>
+</svg>
