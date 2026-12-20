@@ -1,0 +1,13 @@
+[
+  {
+    "name": "getGenesisHash",
+    "utc": "2026-12-20T04:29:22.074Z",
+    "offsetMs": 1740.856,
+    "request": {
+      "id": 1,
+      "params": []
+    },
+    "response": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "durationMs": 327.264
+  }
+]

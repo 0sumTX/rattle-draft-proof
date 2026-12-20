@@ -4,12 +4,13 @@ import {readFileSync} from 'node:fs'
 import {sha256} from '../src/proof.ts'
 
 const fixture = process.env.FIXTURE
-const read = (name: string) => readFileSync('evidence/three-checks/' + name)
+const capture = fixture === 'verify' ? 'benchmark' : 'three-checks'
+const read = (name: string) => readFileSync('evidence/' + capture + '/' + name)
 // Exercise both captures. The older one predates Draft's verification tool.
 const rpc = JSON.parse((fixture === 'reproduce'
   ? readFileSync('evidence/original/rpc.json') : read('rpc.json')).toString())
 const calls: {name: string, response: Record<string, unknown>}[] = JSON.parse(read('mcp.json').toString())
-const saved = (name: string) => calls.find(c => c.name === name)!.response
+const saved = (name: string) => calls.findLast(c => c.name === name)!.response
 const binary = read('amm.so')
 const source = read('amm.rt').toString()
 const lease = {...saved('draft_status'), max_bytes:binary.length}
@@ -59,6 +60,7 @@ globalThis.fetch = async (url, init) => {
       uploaded = true
       return send({...lease,status:'deploying'})
     case 'draft_status':
+      assert.equal(args.id, saved(name).id)
       if (process.argv[2] === 'reproduce') {
         assert.ok(uploaded)
         if (!polls++) return send({...lease,status:'deploying'})

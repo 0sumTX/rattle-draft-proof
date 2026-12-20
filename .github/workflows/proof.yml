@@ -7,12 +7,12 @@ on:
       program_id:
         description: Public Draft program address on devnet
         required: true
-        default: EDHJVomfdpifc6heBCXEv5x6mXQ3auje2EHLrXbEkKb1
+        default: ADQY8TAsQJVjibiRkN47wF8GTEi2x7PfdyAC3PXnKAHL
         type: string
       lease_id:
         description: Public Draft lease ID (drf_ prefix)
         required: true
-        default: drf_af3f08563fd55723
+        default: drf_350183cb438c0403
         type: string
 
 permissions:

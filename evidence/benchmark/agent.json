@@ -1,0 +1,21 @@
+{
+  "agent": "OpenAI Codex",
+  "commit": "5b3b373a22038c3b9f7598e540cdf0b9565e03bb",
+  "scope": "Complete benchmark command and combined output. Working directory made relative. Internal invocation identifiers omitted. Script timings in proof.json exclude npm startup, model inference and human interaction.",
+  "events": [
+    {
+      "utc": "2026-12-20T04:37:35.330Z",
+      "tool": "exec_command",
+      "workdir": ".",
+      "cmd": "npm run reproduce"
+    },
+    {
+      "utc": "2026-12-20T04:37:50.271Z",
+      "exit_code": 0,
+      "wall_time_seconds": 14.777112083,
+      "output": "\n> rattle-draft-proof@1.0.0 reproduce\n> node src/run.ts reproduce\n\nReserved ADQY8TAsQJVjibiRkN47wF8GTEi2x7PfdyAC3PXnKAHL drf_350183cb438c0403\npassed 14677.003 ms runs/2026-12-20T04-37-35.550Z-reproduce \n"
+    }
+  ],
+  "mcp": "mcp.json",
+  "rpc": "rpc.json"
+}

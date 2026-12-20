@@ -15,7 +15,7 @@ if (!(fresh && !args.length || mode === 'verify' && (!args.length ||
   process.exit(2)
 }
 
-const original = ['EDHJVomfdpifc6heBCXEv5x6mXQ3auje2EHLrXbEkKb1', 'drf_af3f08563fd55723']
+const benchmark = ['ADQY8TAsQJVjibiRkN47wF8GTEi2x7PfdyAC3PXnKAHL', 'drf_350183cb438c0403']
 const compiler = '0.2.0'
 const trace = new Trace()
 const dir = 'runs/' + trace.startedUtc.replaceAll(':', '-') + '-' + mode
@@ -24,7 +24,7 @@ const rattle = server('rattle', trace)
 const draft = server('draft', trace)
 const rpc = devnet(trace)
 const result: Results = {rpcVerified:null, rattleVerified:null, draftVerified:null}
-if (!fresh) [result.programId, result.leaseId] = args.length ? args : original
+if (!fresh) [result.programId, result.leaseId] = args.length ? args : benchmark
 
 async function run() {
   await trace.stage('Rattle MCP initialization and discovery', rattle.connect)

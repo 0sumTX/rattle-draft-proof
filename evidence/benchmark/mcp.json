@@ -1,0 +1,371 @@
+[
+  {
+    "name": "rattle/initialize",
+    "utc": "2026-12-20T04:37:35.554Z",
+    "offsetMs": 2.825,
+    "request": {
+      "endpoint": "https://www.rattlesolana.xyz/mcp",
+      "client": {
+        "name": "rattle-draft-proof",
+        "version": "1.0.0"
+      }
+    },
+    "response": {
+      "name": "rattle",
+      "version": "0.2.0",
+      "protocol": "2025-11-25"
+    },
+    "durationMs": 420.273
+  },
+  {
+    "name": "rattle/tools/list",
+    "utc": "2026-12-20T04:37:35.974Z",
+    "offsetMs": 423.111,
+    "request": {},
+    "response": [
+      {
+        "name": "get_example",
+        "parameters": [
+          "name"
+        ]
+      },
+      {
+        "name": "compile_rattle",
+        "parameters": [
+          "source",
+          "files",
+          "root",
+          "compiler",
+          "include_assembly",
+          "include_binary"
+        ]
+      },
+      {
+        "name": "verify_program",
+        "parameters": [
+          "address",
+          "cluster",
+          "source",
+          "files",
+          "root",
+          "compiler"
+        ],
+        "required": [
+          "address"
+        ]
+      }
+    ],
+    "durationMs": 269.041
+  },
+  {
+    "name": "draft/initialize",
+    "utc": "2026-12-20T04:37:36.243Z",
+    "offsetMs": 692.185,
+    "request": {
+      "endpoint": "https://0tx.io/mcp",
+      "client": {
+        "name": "rattle-draft-proof",
+        "version": "1.0.0"
+      }
+    },
+    "response": {
+      "name": "0tx",
+      "version": "0.1.0",
+      "protocol": "2025-03-26"
+    },
+    "durationMs": 400.527
+  },
+  {
+    "name": "draft/tools/list",
+    "utc": "2026-12-20T04:37:36.644Z",
+    "offsetMs": 1092.72,
+    "request": {},
+    "response": [
+      {
+        "name": "draft_info",
+        "parameters": []
+      },
+      {
+        "name": "draft_reserve",
+        "parameters": [
+          "max_bytes",
+          "discoverable",
+          "view_pin"
+        ]
+      },
+      {
+        "name": "draft_upload",
+        "parameters": [
+          "id",
+          "lease_secret",
+          "so_base64",
+          "expected_sha256"
+        ],
+        "required": [
+          "id",
+          "lease_secret",
+          "so_base64"
+        ]
+      },
+      {
+        "name": "draft_status",
+        "parameters": [
+          "id"
+        ],
+        "required": [
+          "id"
+        ]
+      },
+      {
+        "name": "draft_verify",
+        "parameters": [
+          "id",
+          "lease_secret",
+          "view_pin"
+        ],
+        "required": [
+          "id"
+        ]
+      }
+    ],
+    "durationMs": 243.59
+  },
+  {
+    "name": "get_example",
+    "utc": "2026-12-20T04:37:36.888Z",
+    "offsetMs": 1336.617,
+    "request": {
+      "name": "amm"
+    },
+    "response": {
+      "name": "amm",
+      "root": "examples/amm.rt",
+      "compiler": "0.2.0",
+      "sourceFile": "amm.rt"
+    },
+    "durationMs": 262.168
+  },
+  {
+    "name": "compile_rattle",
+    "utc": "2026-12-20T04:37:37.151Z",
+    "offsetMs": 1599.822,
+    "request": {
+      "compiler": "0.2.0",
+      "include_binary": true,
+      "sourceFile": "amm.rt"
+    },
+    "response": {
+      "ok": true,
+      "compiler": "0.2.0",
+      "program": {
+        "bytes": 7992,
+        "sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc"
+      },
+      "binaryFile": "amm.so"
+    },
+    "durationMs": 155.265
+  },
+  {
+    "name": "draft_info",
+    "utc": "2026-12-20T04:37:37.640Z",
+    "offsetMs": 2089.163,
+    "request": {},
+    "response": {
+      "network": "solana-devnet",
+      "free": true,
+      "paused": false,
+      "price_usdc": "0.00",
+      "pool": {
+        "in_stock": true,
+        "available_slots": 26,
+        "wallet": "BwN9CVUyyQoxtHzm21bzjLxJHzLTpmebbRiLRCD26Rgm"
+      },
+      "limits": {
+        "max_bytes": 2097152,
+        "lease_days": 7,
+        "per_ip_active": 2,
+        "free_per_ip_per_day": 4
+      }
+    },
+    "durationMs": 294.132
+  },
+  {
+    "name": "draft_reserve",
+    "utc": "2026-12-20T04:37:37.935Z",
+    "offsetMs": 2383.511,
+    "request": {
+      "max_bytes": 7992
+    },
+    "response": {
+      "network": "solana-devnet",
+      "id": "drf_350183cb438c0403",
+      "program_id": "ADQY8TAsQJVjibiRkN47wF8GTEi2x7PfdyAC3PXnKAHL",
+      "expires_at": "2026-12-27T04:37:38.185Z",
+      "status": "ready",
+      "max_bytes": 7992
+    },
+    "durationMs": 197.637
+  },
+  {
+    "name": "draft_upload",
+    "utc": "2026-12-20T04:37:38.133Z",
+    "offsetMs": 2581.677,
+    "request": {
+      "id": "drf_350183cb438c0403",
+      "expected_sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc",
+      "binaryFile": "amm.so"
+    },
+    "response": {
+      "network": "solana-devnet",
+      "id": "drf_350183cb438c0403",
+      "program_id": "ADQY8TAsQJVjibiRkN47wF8GTEi2x7PfdyAC3PXnKAHL",
+      "expires_at": "2026-12-27T04:37:38.185Z",
+      "status": "deploying",
+      "max_bytes": 7992
+    },
+    "durationMs": 433.845
+  },
+  {
+    "name": "draft_status",
+    "utc": "2026-12-20T04:37:40.569Z",
+    "offsetMs": 5017.66,
+    "request": {
+      "id": "drf_350183cb438c0403"
+    },
+    "response": {
+      "network": "solana-devnet",
+      "id": "drf_350183cb438c0403",
+      "program_id": "ADQY8TAsQJVjibiRkN47wF8GTEi2x7PfdyAC3PXnKAHL",
+      "expires_at": "2026-12-27T04:37:38.185Z",
+      "status": "deploying",
+      "max_bytes": 7992,
+      "binary_bytes": 7992,
+      "binary_sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc",
+      "bytes_written": 0,
+      "rent_fronted_sol": null,
+      "last_deploy_tx": null,
+      "last_deploy_kind": null,
+      "uploads": 0
+    },
+    "durationMs": 154.947
+  },
+  {
+    "name": "draft_status",
+    "utc": "2026-12-20T04:37:42.725Z",
+    "offsetMs": 7174.401,
+    "request": {
+      "id": "drf_350183cb438c0403"
+    },
+    "response": {
+      "network": "solana-devnet",
+      "id": "drf_350183cb438c0403",
+      "program_id": "ADQY8TAsQJVjibiRkN47wF8GTEi2x7PfdyAC3PXnKAHL",
+      "expires_at": "2026-12-27T04:37:38.185Z",
+      "status": "deploying",
+      "max_bytes": 7992,
+      "binary_bytes": 7992,
+      "binary_sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc",
+      "bytes_written": 0,
+      "rent_fronted_sol": null,
+      "last_deploy_tx": null,
+      "last_deploy_kind": null,
+      "uploads": 0
+    },
+    "durationMs": 143.956
+  },
+  {
+    "name": "draft_status",
+    "utc": "2026-12-20T04:37:44.869Z",
+    "offsetMs": 9318.55,
+    "request": {
+      "id": "drf_350183cb438c0403"
+    },
+    "response": {
+      "network": "solana-devnet",
+      "id": "drf_350183cb438c0403",
+      "program_id": "ADQY8TAsQJVjibiRkN47wF8GTEi2x7PfdyAC3PXnKAHL",
+      "expires_at": "2026-12-27T04:37:38.185Z",
+      "status": "deploying",
+      "max_bytes": 7992,
+      "binary_bytes": 7992,
+      "binary_sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc",
+      "bytes_written": 7992,
+      "rent_fronted_sol": null,
+      "last_deploy_tx": null,
+      "last_deploy_kind": null,
+      "uploads": 0
+    },
+    "durationMs": 170.673
+  },
+  {
+    "name": "draft_status",
+    "utc": "2026-12-20T04:37:47.040Z",
+    "offsetMs": 11489.615,
+    "request": {
+      "id": "drf_350183cb438c0403"
+    },
+    "response": {
+      "network": "solana-devnet",
+      "id": "drf_350183cb438c0403",
+      "program_id": "ADQY8TAsQJVjibiRkN47wF8GTEi2x7PfdyAC3PXnKAHL",
+      "expires_at": "2026-12-27T04:37:38.185Z",
+      "status": "deployed",
+      "max_bytes": 7992,
+      "binary_bytes": 7992,
+      "binary_sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc",
+      "bytes_written": 7992,
+      "rent_fronted_sol": "0.021447175",
+      "last_deploy_tx": "59VsLir71eDnQuLorJjN16be22VV2DFcAoN1A7R75XkWr7bc5ZdaW5HBHfzdtDTyP2X2cp2BDSL4xqv8vinxFuYy",
+      "last_deploy_kind": "deploy",
+      "uploads": 1
+    },
+    "durationMs": 170.389
+  },
+  {
+    "name": "verify_program",
+    "utc": "2026-12-20T04:37:47.494Z",
+    "offsetMs": 11942.934,
+    "request": {
+      "address": "ADQY8TAsQJVjibiRkN47wF8GTEi2x7PfdyAC3PXnKAHL",
+      "cluster": "devnet",
+      "compiler": "0.2.0",
+      "sourceFile": "amm.rt"
+    },
+    "response": {
+      "address": "ADQY8TAsQJVjibiRkN47wF8GTEi2x7PfdyAC3PXnKAHL",
+      "cluster": "devnet",
+      "verified": true,
+      "matched_compiler": "0.2.0",
+      "upgrade_authority": "BwN9CVUyyQoxtHzm21bzjLxJHzLTpmebbRiLRCD26Rgm",
+      "deployed": {
+        "account_bytes": 7992,
+        "last_deployed_slot": 535023977
+      }
+    },
+    "durationMs": 595.925
+  },
+  {
+    "name": "draft_verify",
+    "utc": "2026-12-20T04:37:48.090Z",
+    "offsetMs": 12538.939,
+    "request": {
+      "id": "drf_350183cb438c0403"
+    },
+    "response": {
+      "program_id": "ADQY8TAsQJVjibiRkN47wF8GTEi2x7PfdyAC3PXnKAHL",
+      "program_data_address": "5ku5UNcS7EMoQ48ZwG4xZz5uE4CsRtP8XxMBcMUhtBEi",
+      "verified": true,
+      "verified_at": "2026-12-20T04:37:48.345Z",
+      "status": "verified",
+      "commitment": "finalized",
+      "expected_sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc",
+      "onchain_sha256": "ef0286f50069300b4e07eb871b1927e853287a743e083daa769f755b7efb3efc",
+      "expected_bytes": 7992,
+      "onchain_bytes": 7992,
+      "trailing_zero_ok": true,
+      "last_deployed_slot": 535023977,
+      "upgrade_authority": "BwN9CVUyyQoxtHzm21bzjLxJHzLTpmebbRiLRCD26Rgm"
+    },
+    "durationMs": 200.832
+  }
+]
